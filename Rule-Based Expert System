@@ -1,0 +1,49 @@
+class DiagnosisExpertSystem:
+    def __init__(self):
+        # Knowledge Base: IF symptoms THEN diagnosis + advice
+        self.rules = [
+            ({"fever", "cough", "sore_throat"}, "Common Cold",
+             "Rest, drink warm fluids, take steam inhalation."),
+            ({"fever", "body_ache", "fatigue"}, "Flu (Influenza)",
+             "Rest, hydrate, consult doctor if fever is high."),
+            ({"headache", "nausea", "sensitivity_to_light"}, "Migraine",
+             "Rest in a dark quiet room, avoid screen."),
+            ({"cough", "breathlessness", "wheezing"}, "Asthma / Allergy",
+             "Use inhaler if prescribed, consult doctor."),
+            ({"stomach_pain", "vomiting", "diarrhea"}, "Food Poisoning",
+             "Drink ORS, eat light food, consult doctor."),
+            ({"fever", "rash", "joint_pain"}, "Dengue / Viral Fever",
+             "Consult doctor immediately, do blood test."),
+        ]
+
+    def infer(self, symptoms):
+        symptoms = set(symptoms)
+        matched = []
+        for cond, diagnosis, advice in self.rules:
+            if cond.issubset(symptoms):
+                matched.append((diagnosis, advice))
+        return matched
+
+expert = DiagnosisExpertSystem()
+patients = [
+    ["fever", "cough", "sore_throat"],
+    ["fever", "body_ache", "fatigue"],
+    ["headache", "nausea", "sensitivity_to_light"],
+    ["cough", "breathlessness", "wheezing"],
+    ["fever", "cough"],  # no full match
+]
+
+print("=" * 60)
+print("RULE-BASED EXPERT SYSTEM - DIAGNOSIS")
+print("=" * 60)
+print(f"Total rules in KB: {len(expert.rules)}")
+for i, symptoms in enumerate(patients, 1):
+    print(f"\nPatient {i} Symptoms: {symptoms}")
+    result = expert.infer(symptoms)
+    if result:
+        for diagnosis, advice in result:
+            print(f"  Diagnosis: {diagnosis}")
+            print(f"  Advice   : {advice}")
+    else:
+        print("  Diagnosis: No confident match")
+        print("  Advice   : Consult a doctor for proper examination.")
